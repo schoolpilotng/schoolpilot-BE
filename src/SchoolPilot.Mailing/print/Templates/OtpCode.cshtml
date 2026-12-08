@@ -1,0 +1,138 @@
+﻿@model SchoolPilot.Mailing.Models.OtpCodeModel
+@{
+    Layout = null;
+
+    var isPasswordReset = Model.Purpose == "PasswordReset";
+    var heading = isPasswordReset ? "Reset your password" : "Verify your email";
+    var intro = isPasswordReset
+        ? "Use the code below to reset your SchoolPilot password."
+        : "Use the code below to verify your email address.";
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>@heading</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #0056b3;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+
+            .header h1 {
+                margin: 0;
+                font-size: 24px;
+            }
+
+        .content {
+            padding: 30px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .code-box {
+            margin: 24px 0;
+            padding: 20px;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .code-label {
+            margin: 0 0 8px;
+            font-size: 12px;
+            color: #6b7280;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .code {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            font-size: 34px;
+            font-weight: bold;
+            letter-spacing: 0.3em;
+            color: #0056b3;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background-color: #f1f1f1;
+            color: #777777;
+            font-size: 12px;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>SchoolPilot</h1>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <p style="margin:0;font-size:14px;font-weight:600;color:#6b7280;letter-spacing:0.04em;text-transform:uppercase;">
+                @heading
+            </p>
+
+            @if (!string.IsNullOrWhiteSpace(Model.UserName))
+            {
+                <p>Hi <strong>@Model.UserName</strong>,</p>
+            }
+
+            <p>@intro</p>
+
+            <div class="code-box">
+                <p class="code-label">Your code</p>
+                <p class="code">@Model.Code</p>
+            </div>
+
+            <p class="note">
+                This code expires in <strong>@Model.ExpiryMinutes minutes</strong>.
+                If you didn't request it, you can safely ignore this email —
+                no changes will be made to your account.
+            </p>
+
+            <p>
+                Need help?
+                <br>Contact us at
+                <a href="mailto:@Model.SupportEmail">@Model.SupportEmail</a>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            &copy; @DateTime.UtcNow.Year SchoolPilot. All rights reserved.
+            <br> This is an automated message, please do not reply.
+        </div>
+    </div>
+</body>
+</html>

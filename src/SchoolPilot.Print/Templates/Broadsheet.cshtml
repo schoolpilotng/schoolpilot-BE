@@ -1,0 +1,284 @@
+﻿@using SchoolPilot.Print.Model
+@model BroadsheetPrintModel
+@{
+    Layout = null;
+    var title = Model?.Title ?? "Broadsheet";
+    var schoolName = Model?.SchoolName ?? "School Name";
+    var showHeader = Model?.ShowHeader ?? true;
+    var showFooter = Model?.ShowFooter ?? true;
+    var landscape = Model?.Landscape ?? true;
+    var students = Model?.Students ?? new List<BroadsheetPrintStudentDto>();
+    var subjects = Model?.SubjectNames ?? new List<string>();
+
+    var subjectCount = subjects.Count;
+    var fontScale = subjectCount > 14 ? "0.55" :
+                    subjectCount > 10 ? "0.65" :
+                    subjectCount > 6 ? "0.75" : "0.85";
+    var rowPadding = subjectCount > 14 ? "2px 2px" :
+                     subjectCount > 10 ? "3px 3px" :
+                     subjectCount > 6 ? "4px 4px" : "5px 5px";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>@title</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #111;
+            background: #fff;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @@page {
+            size: A4 @(landscape ? "landscape" : "portrait");
+            margin: 10mm 8mm;
+        }
+
+        body {
+            padding: 0;
+            font-size: 11px;
+        }
+
+        .print-container {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .print-header {
+            text-align: center;
+            border-bottom: 2px double #2c3e50;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+            .print-header .school-name {
+                font-size: 20px;
+                font-weight: 700;
+                color: #1a5276;
+                text-transform: uppercase;
+                letter-spacing: 1.5px;
+                margin-bottom: 3px;
+            }
+
+            .print-header .class-name {
+                font-size: 15px;
+                color: #2c3e50;
+                font-weight: 600;
+                margin: 2px 0;
+            }
+
+            .print-header .subtitle {
+                font-size: 12px;
+                color: #555;
+                margin: 2px 0;
+            }
+
+            .print-header .document-title {
+                font-size: 16px;
+                color: #2c3e50;
+                font-weight: 700;
+                margin-top: 4px;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+            }
+
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;             
+            font-size: calc(11px * @fontScale );
+            margin-top: 6px;
+        }
+
+            .print-table thead th {
+                background: #2c3e50;
+                color: #000;
+                padding: 6px 3px;
+                text-align: center;
+                font-weight: 700;
+                font-size: calc(11px * @fontScale );
+                border: 1px solid #1a252f;
+                letter-spacing: 0.2px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .print-table thead tr.subhead th {
+                background: #34495e;
+                font-size: calc(10px * @fontScale );
+                padding: 4px 3px;
+                font-weight: 600;
+            }
+
+            .print-table td {
+                padding: @rowPadding;
+                border: 1px solid #c8c8c8;
+                text-align: center;
+                font-size: calc(11px * @fontScale );
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+                .print-table td.name-cell {
+                    text-align: left;
+                    font-weight: 500;
+                    padding-left: 5px;
+                }
+
+            .print-table tbody tr:nth-child(even) td {
+                background: #f7f9fb;
+            }
+
+        .col-sn {
+            width: 3%;
+        }
+
+        .col-name {
+            width: 14%;
+        }
+
+        .col-subj {
+            width: auto;
+        }
+        .col-sum {
+            width: 5.5%;
+        }
+
+        .col-status {
+            width: 6%;
+        }
+
+        .status-pass {
+            color: #1e8449;
+            font-weight: 700;
+        }
+
+        .status-fail {
+            color: #c0392b;
+            font-weight: 700;
+        }
+
+        .font-weight-bold {
+            font-weight: 700;
+        }
+
+        .text-muted {
+            color: #888;
+        }
+
+        .print-footer {
+            border-top: 1px solid #999;
+            padding-top: 6px;
+            margin-top: 12px;
+            text-align: center;
+            font-size: 9px;
+            color: #666;
+        }
+
+        @@media print {
+            .print-table thead {
+                display: table-header-group;
+            }
+            .print-table tfoot {
+                display: table-footer-group;
+            }
+
+            tr {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-container">
+        @if (showHeader)
+        {
+            <div class="print-header">
+                <div class="school-name">@schoolName</div>
+                @if (!string.IsNullOrEmpty(Model?.ClassName))
+                {
+                    <div class="class-name">@Model.ClassName</div>
+                }
+                @if (!string.IsNullOrEmpty(Model?.Session) || !string.IsNullOrEmpty(Model?.Term))
+                {
+                    <div class="subtitle">
+                        @Model?.Session@(!string.IsNullOrEmpty(Model?.Term) ? $" — {Model?.Term}" : "")
+                    </div>
+                }
+                <div class="document-title">@title</div>
+            </div>
+        }
+
+        <div class="print-body">
+            @if (subjects.Any() && students.Any())
+            {
+                var colsPerSubject = 1;                      
+                                        <table class="print-table">
+                                            <thead>
+                                                <tr>
+                                                    <th class="col-sn">#</th>
+                                                    <th class="col-name" style="text-align:left;">Student Name</th>
+                            @foreach (var subject in subjects)
+                            {
+                                <th class="col-subj" title="@subject">@subject</th>
+                            }
+                            <th class="col-sum">Total</th>
+                            <th class="col-sum">Avg</th>
+                            @*         *@
+                            <th class="col-sum">Pos</th>
+                            <th class="col-status">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var student in students.OrderBy(s => s.SerialNumber))
+                        {
+                            <tr>
+                                <td>@student.SerialNumber</td>
+                                <td class="name-cell">@student.StudentName</td>
+                                @foreach (var score in student.SubjectScores)
+                                {
+                                    <td>@(score == null ? "–" : score.Value.ToString("F0"))</td>
+                                }
+                                <td class="font-weight-bold">@student.TotalScore.ToString("F0")</td>
+                                <td>@student.Average.ToString("F1")</td>
+                                @*      *@
+                            <td class="font-weight-bold">
+                                @(!string.IsNullOrWhiteSpace(student.PositionText)
+                                                            ? student.PositionText
+                                                            : (student.Position?.ToString() ?? "–"))
+                        </td>
+                                <td class="@(student.Percentage >= 40 ? "status-pass" : "status-fail")">
+                                    @student.ResultStatus
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="text-muted" style="text-align:center;padding:20px;">
+                    No data available.
+                </div>
+            }
+        </div>
+
+        @if (showFooter)
+        {
+            <div class="print-footer">
+                Printed: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+            </div>
+        }
+    </div>
+</body>
+</html>

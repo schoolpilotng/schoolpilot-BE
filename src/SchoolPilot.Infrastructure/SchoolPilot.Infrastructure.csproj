@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Commands\Staffs\**" />
+    <EmbeddedResource Remove="Commands\Staffs\**" />
+    <None Remove="Commands\Staffs\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Commands\Students\z0rqcsjl.wez~" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="14.0.0" />
+    <PackageReference Include="Hangfire.MetaExtensions" Version="2.0.0" />
+    <PackageReference Include="LazyCache" Version="2.4.0" />
+    <PackageReference Include="MediatR" Version="12.2.0" />
+    <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.10.0" />
+    <PackageReference Include="NodaTime" Version="3.2.2" />
+    <PackageReference Include="NSwag.Annotations" Version="14.7.1" />
+    <PackageReference Include="PdfSharpCore" Version="1.3.67" />
+    <PackageReference Include="RestEase" Version="1.6.4" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.10.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SchoolPilot.Business\SchoolPilot.Business.csproj" />
+    <ProjectReference Include="..\SchoolPilot.Common\SchoolPilot.Common.csproj" />
+    <ProjectReference Include="..\SchoolPilot.Data\SchoolPilot.Data.csproj" />
+    <ProjectReference Include="..\SchoolPilot.Mailing\SchoolPilot.Mailing.csproj" />
+    <ProjectReference Include="..\SchoolPilot.Print\SchoolPilot.Print.csproj" />
+  </ItemGroup>
+
+</Project>

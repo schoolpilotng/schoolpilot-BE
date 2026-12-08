@@ -1,0 +1,25 @@
+﻿@model SchoolPilot.Mailing.print.Models.DemoRequestEmailModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>New demo request</title>
+</head>
+<body style="font-family:Arial,sans-serif;color:#333;">
+    <h2 style="margin:0 0 12px;">New demo request</h2>
+    <p><strong>@Model.SchoolName</strong></p>
+    <table cellpadding="6" style="border-collapse:collapse;">
+        <tr><td><strong>Contact</strong></td><td>@Model.ContactName</td></tr>
+        <tr><td><strong>Email</strong></td><td>@Model.Email</td></tr>
+        <tr><td><strong>Phone</strong></td><td>@Model.Phone</td></tr>
+        <tr><td><strong>School type</strong></td><td>@Model.SchoolCategoryName</td></tr>
+        <tr><td><strong>School size</strong></td><td>@Model.SchoolSize</td></tr>
+        <tr><td><strong>Preferred time</strong></td><td>@Model.PreferredTime</td></tr>
+        <tr><td><strong>Submitted</strong></td><td>@Model.SubmittedAt</td></tr>
+    </table>
+    <p><strong>Message</strong><br>@Model.Message</p>
+</body>
+</html>

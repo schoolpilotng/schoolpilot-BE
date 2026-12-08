@@ -1,0 +1,97 @@
+﻿@model SchoolPilot.Mailing.Models.WelcomeEmailModel
+@{
+    Layout = null; // Emails don't need your site layout
+
+    var recipient = Model.Recipients.First();
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Welcome to SchoolPilot</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333333;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background-color: #0056b3;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+        }
+
+            .header h1 {
+                margin: 0;
+                font-size: 24px;
+            }
+
+        .content {
+            padding: 30px;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background-color: #0056b3;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .footer {
+            background-color: #f1f1f1;
+            color: #777777;
+            font-size: 12px;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Welcome to SchoolPilot</h1>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <p>Hi <strong>@recipient.Name</strong> (<em>@recipient.Email</em>),</p>
+            <p>We’re excited to let you know that your account has been created on <strong>SchoolPilot</strong> — your all-in-one platform for managing and navigating school activities effortlessly.</p>
+            <p>Click the button below to set your password and get started:</p>
+            <a href="@Model.LoginUrl" class="btn">Activate My Account</a>
+            <p>If you did not request this account, please ignore this email.</p>
+            <p>
+                Welcome aboard,
+                <br>The SchoolPilot Team
+                <br><a href="mailto:@Model.SupportEmail">@Model.SupportEmail</a>
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            &copy; @DateTime.UtcNow.Year SchoolPilot. All rights reserved.
+            <br> This is an automated message, please do not reply.
+        </div>
+    </div>
+</body>
+</html>
+

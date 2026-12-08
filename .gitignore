@@ -1,0 +1,9 @@
+# .NET build output
+bin/
+obj/
+
+# PuppeteerSharp downloaded Chromium
+**/.chromium/
+
+# Visual Studio
+.vs/

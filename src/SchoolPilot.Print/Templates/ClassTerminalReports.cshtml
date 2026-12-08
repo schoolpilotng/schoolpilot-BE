@@ -1,0 +1,565 @@
+﻿@using SchoolPilot.Print.Model
+@model ClassTerminalReportsPrintModel
+@{
+    Layout = null;
+    var reports = Model?.Reports ?? new List<TerminalReportPrintModel>();
+    var landscape = Model?.Landscape ?? false;
+    var showHeader = Model?.ShowHeader ?? true;
+    var showFooter = Model?.ShowFooter ?? true;
+    var showLegend = Model?.ShowLegend ?? true;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>@Model?.Title</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;             
+            color: #000;
+            background: #fff;
+            line-height: 1.2;             
+        }
+
+        .report-page {
+            width: 100%;
+            padding: 0;
+            border: none;
+            page-break-after: always;
+            break-after: page;
+                         
+                         
+            page-break-inside: auto;
+            break-inside: auto;
+        }
+
+                                  
+            .report-page:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+
+        .top-right {
+            text-align: right;
+            font-size: 10px;       
+            margin-bottom: 1px;       
+        }
+
+                  
+        table.header {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 4px;       
+        }
+            table.header td {
+                vertical-align: middle;
+                padding: 2px;       
+            }
+
+        .logo-box {
+            position: relative;
+            width: 70px;       
+            height: 85px;       
+            border: 1px solid #999;
+            background: #f5f5f5;
+            overflow: hidden;
+            font-size: 8px;       
+            color: #777;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+            .logo-box img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 70px;
+                height: 85px;
+                object-fit: contain;
+                line-height: 0;
+                display: block;
+            }
+
+            .logo-box .placeholder {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                line-height: 1.2;
+                width: 100%;
+            }
+
+                  
+        .school-info {
+            text-align: center;
+        }
+
+        .school-name {
+            font-size: 16px;       
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        .school-meta {
+            font-size: 10px;       
+            color: #000;
+        }
+
+        .photo-box {
+            position: relative;
+            width: 70px;       
+            height: 85px;       
+            border: 1px solid #999;
+            background: #f5f5f5;
+            overflow: hidden;
+            font-size: 8px;       
+            color: #777;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+            .photo-box img {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 70px;
+                height: 85px;
+                object-fit: contain;
+                line-height: 0;
+                display: block;
+            }
+
+            .photo-box .placeholder {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                line-height: 1.2;
+                width: 100%;
+            }
+
+        .doc-title {
+            text-align: center;
+            font-size: 13px;       
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 2px 0;       
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            margin: 4px 0 5px 0;             
+        }
+
+                  
+        table.info-grid {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;       
+            table-layout: fixed;
+        }
+            table.info-grid td {
+                border: 1px solid #000;
+                padding: 3px 5px;         
+                font-size: 10px;       
+                vertical-align: middle;
+            }
+                table.info-grid td.label {
+                    font-weight: bold;
+                    width: 90px;       
+                    background: #f5f5f5;
+                }
+
+                  
+        table.subjects {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;       
+        }
+
+            table.subjects th,
+            table.subjects td {
+                border: 1px solid #000;
+                padding: 2px 4px;               
+                font-size: 10px;       
+                text-align: left;
+            }
+
+            table.subjects th {
+                background: #f0f0f0;
+                font-weight: bold;
+                text-align: center;
+                font-size: 10px;
+            }
+
+            table.subjects td.center {
+                text-align: center;
+            }
+
+                  
+        table.attendance-strip {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;       
+            table-layout: fixed;
+        }
+            table.attendance-strip td {
+                border: 1px solid #000;
+                padding: 3px 5px;         
+                font-size: 10px;       
+                vertical-align: middle;
+            }
+
+                table.attendance-strip td.label {
+                    font-weight: bold;
+                    background: #f5f5f5;
+                }
+
+                  
+        table.remarks-grid {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5px;       
+            table-layout: fixed;
+        }
+            table.remarks-grid td {
+                border: 1px solid #000;
+                padding: 3px 5px;         
+                font-size: 10px;       
+                vertical-align: top;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+                word-break: break-word;
+                white-space: normal;
+            }
+
+                table.remarks-grid td.label {
+                    font-weight: bold;
+                    background: #f5f5f5;
+                    vertical-align: middle;
+                    white-space: nowrap;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                
+        table.signatures {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;             
+            margin-bottom: 5px;       
+        }
+
+            table.signatures td {
+                width: 50%;
+                text-align: center;
+                vertical-align: bottom;
+                padding: 0 6px;
+            }
+
+        .sig-line {
+            border-top: 1px solid #000;
+            width: 80%;
+            margin: 0 auto 2px auto;       
+        }
+
+        .sig-role {
+            font-size: 10px;       
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .sig-name {
+            font-size: 9px;       
+            color: #333;
+            margin-top: 0;
+        }
+
+        .explanations {
+            border: 1px solid #000;
+            padding: 3px 6px;         
+            font-size: 9px;       
+            margin-bottom: 4px;       
+            line-height: 1.25;       
+        }
+            .explanations .title {
+                font-weight: bold;
+                margin-bottom: 1px;       
+            }
+
+            .explanations .term {
+                font-weight: bold;
+            }
+
+        .legend {
+            border: 1px solid #000;
+            padding: 3px 6px;         
+            font-size: 9px;       
+            text-align: center;
+        }
+
+            .legend .title {
+                font-weight: bold;
+            }
+
+        .footer {
+            text-align: center;
+            font-size: 8px;       
+            color: #555;
+            margin-top: 3px;       
+        }
+        @@page {
+            size: A4 @(landscape ? "landscape" : "portrait");
+            margin: 6mm;                   
+        }
+
+                         
+        table.signatures img {
+            max-height: 28px !important;       
+        }
+    </style>
+</head>
+<body>
+
+    @foreach (var report in reports)
+    {
+        <div class="report-page">
+
+
+            @if (showHeader)
+            {
+                <div class="top-right">
+                    @report.Session, @report.Term &nbsp; @(report.TotalScore > 0 ? report.TotalScore.ToString("F1") : "")
+                </div>
+            }
+
+
+            @if (showHeader)
+            {
+                <table class="header">
+                    <tr>
+                        <td style="width:100px;">
+                            <div class="logo-box">
+                                @if (!string.IsNullOrEmpty(report.StudentPhotoUrl))
+                                {
+                                    <img src="@report.StudentPhotoUrl" alt="" />
+                                }
+                                else
+                                {
+                                    <div class="placeholder">SCHOOL<br />LOGO</div>
+                                }
+                            </div>
+                        </td>
+                        <td class="school-info">
+                            <div class="school-name">@report.SchoolName</div>
+                            <div class="school-meta">@report.SchoolAddress</div>
+                            <div class="school-meta">@report.SchoolPhone</div>
+                            <div class="school-meta">@report.SchoolEmail</div>
+                        </td>
+                        <td style="width:100px;">
+                            <div class="photo-box">
+                                @if (!string.IsNullOrEmpty(report.StudentPhotoUrl))
+                                {
+                                    <img src="@report.StudentPhotoUrl" alt="" />
+                                }
+                                else
+                                {
+                                    <div class="placeholder">STUDENT<br />PHOTO</div>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            }
+
+            <div class="doc-title">@report.Title</div>
+
+
+            <table class="info-grid">
+                <tr>
+                    <td class="label">STUDENT ID:</td>
+                    <td>@report.StudentId</td>
+                    <td class="label">TERM:</td>
+                    <td>@report.Session, @report.Term</td>
+                </tr>
+                <tr> 
+                    <td class="label">NAME:</td>
+                    <td>@report.StudentName</td>
+                    <td class="label">TOTAL SCORE:</td>
+                    <td>@(report.TotalScore > 0 ? report.TotalScore.ToString("F1") : "")</td>
+                </tr>
+                <tr>
+                    <td class="label">CLASS:</td>
+                    <td>@report.ClassName</td>
+                    <td class="label">NEXT TERM BEGINS:</td>
+                    <td>@report.NextTermBegins</td>
+                </tr>
+                <tr>
+                    <td class="label">Average:</td>
+                    <td>@report.AverageDisplay</td>
+                    <td class="label">CLASS POSITION:</td>
+                    <td>@report.ClassPosition</td>
+                </tr>
+            </table>
+
+
+            @if (report.Subjects != null && report.Subjects.Any())
+            {
+                <table class="subjects">
+                    <thead>
+                        <tr>
+                            <th style="width:30%;">SUBJECT</th>
+                            <th style="width:12%;">EXAM<br />SCORE</th>
+                            <th style="width:12%;">TEST<br />SCORE</th>
+                            <th style="width:12%;">TOTAL</th>
+                            <th style="width:14%;">POSITION</th>
+                            <th style="width:20%;">REMARK</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var s in report.Subjects)
+                        {
+                            <tr>
+                                <td>@s.SubjectName</td>
+                                <td class="center">@(s.ExamScore?.ToString("F1") ?? "")</td>
+                                <td class="center">@(s.TestScore?.ToString("F1") ?? "")</td>
+                                <td class="center">@(s.Total?.ToString("F1") ?? "")</td>
+                                <td class="center">@s.Position</td>
+                                <td>@s.Remark</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+
+
+            <table class="attendance-strip">
+                <tr>
+                    <td class="label" style="width:100px;">ATTENDANCE:</td>
+                    <td>@(report.AttendancePresent > 0 ? report.AttendancePresent.ToString() : "")</td>
+                    <td class="label" style="width:70px;">OUT OF:</td>
+                    <td>@(report.AttendanceOutOf > 0 ? report.AttendanceOutOf.ToString() : "")</td>
+                    <td class="label" style="width:100px;">PROMOTED TO:</td>
+                    <td>@report.PromotedTo</td>
+                </tr>
+            </table>
+
+            <table class="remarks-grid">
+                <colgroup>
+                    <col style="width:15%;" />   
+                    <col style="width:35%;" />  
+                    <col style="width:20%;" />
+                    <col style="width:30%;" />  
+                </colgroup>
+
+                <tr>
+                    <td class="label">CONDUCT:</td>
+                    <td>@report.Conduct</td>
+                    <td class="label">CLASS TEACHER'S REMARK:</td>
+                    <td>@report.ClassTeacherRemark</td>
+                </tr>
+                <tr>
+                    <td class="label">ATTITUDE:</td>
+                    <td>@report.Attitude</td>
+                    @* <td class="label">HEAD TEACHER'S REMARK:</td>
+                    <td>@report.HeadTeacherRemark</td> *@
+                </tr>
+                <tr>
+                    <td class="label">INTEREST:</td>
+                    <td colspan="3">@report.Interest</td>
+                </tr>
+            </table>
+
+
+            <table class="signatures">
+                <tr>
+                    <td>
+                        @if (!string.IsNullOrEmpty(report.ClassTeacherSignatureUrl))
+                        {
+                            <div style="height:40px; text-align:center; margin-bottom:2px;">
+                                <img src="@report.ClassTeacherSignatureUrl"
+                                     style="max-height:40px; max-width:160px; object-fit:contain;" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div style="height:40px;"></div>
+                        }
+
+                        <div class="sig-line"></div>
+                        <div class="sig-role">CLASS TEACHER</div>
+                        @if (!string.IsNullOrEmpty(report.ClassTeacherName))
+                        {
+                            <div class="sig-name">@report.ClassTeacherName</div>
+                        }
+                    </td>
+
+                    <td>
+                        @if (!string.IsNullOrEmpty(report.HeadTeacherSignatureUrl))
+                        {
+                            <div style="height:40px; text-align:center; margin-bottom:2px;">
+                                <img src="@report.HeadTeacherSignatureUrl"
+                                     style="max-height:40px; max-width:160px; object-fit:contain;" />
+                            </div>
+                        }
+                        else
+                        {
+                            <div style="height:40px;"></div>
+                        }
+
+                        <div class="sig-line"></div>
+                        <div class="sig-role">HEADMISTRESS / MASTER</div>
+                        @if (!string.IsNullOrEmpty(report.HeadTeacherName))
+                        {
+                            <div class="sig-name">@report.HeadTeacherName</div>
+                        }
+                    </td>
+                </tr>
+            </table>
+
+            @if (showLegend)
+            {
+                <div class="explanations">
+                    <div class="title">EXPLANATIONS:</div>
+                    <div><span class="term">CONDUCT:</span> Words like; honest, loyal, perseverance, industrious behavior describes what are commonly called conduct.</div>
+                    <div><span class="term">ATTITUDE:</span> This means how a person feels about other people, event or things. A person's attitude may be in favor of against or indifference to particular people, event or thing e.g. Attentive in class, serious, etc.</div>
+                    <div><span class="term">INTEREST:</span> This refers to activities which are sought or avoided by the person. e.g., reading, singing, dancing, playing football, acting, etc.</div>
+                </div>
+
+                <div class="legend">
+                    <span class="title">LEGEND:</span>
+                    @if (report.Legend != null && report.Legend.Any())
+                    {
+                        @foreach (var l in report.Legend)
+                        {
+                            <text>@l.Label = @l.Range</text>
+                            @if (l != report.Legend.Last())
+                            {
+                                <text> | </text>
+                            }
+                        }
+                    }
+                </div>
+            }
+
+            @if (showFooter)
+            {
+                <div class="footer">
+                    Printed: @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+                </div>
+            }
+        </div>
+    }
+
+</body>
+</html>
