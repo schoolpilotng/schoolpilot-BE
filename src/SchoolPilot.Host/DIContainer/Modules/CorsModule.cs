@@ -12,7 +12,7 @@ namespace SchoolPilot.Host.DIContainer.Modules
             {
                 options.AddPolicy("AllowFrontend", policy =>
                 {
-                    policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "https://schoolpilotsite.netlify.app")
+                    policy.WithOrigins("http://localhost:5173", "http://localhost:3000", "https://schoolpilot-site.onrender.com")
                           .AllowAnyHeader()
                           .AllowAnyMethod()
                           .AllowCredentials();

@@ -11,7 +11,7 @@ namespace SchoolPilot.Infrastructure.Helpers.SuperbaseHelper
     public class SupabaseStorageService : ISupabaseStorageService
     {
         private readonly Client _supabase;
-        private const string BucketName = "schoolpilot_bucket";
+        private const string BucketName = "schoolpilot";
         private readonly ReadWriteSchoolPilotContext _readWriteContext;
 
         public SupabaseStorageService(Client supabase, ReadWriteSchoolPilotContext context)
